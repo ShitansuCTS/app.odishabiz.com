@@ -294,7 +294,7 @@ export default function ProductList() {
     <div className="space-y-6">
       <Card>
         <CardHeader className="flex flex-row items-center justify-between border-b py-4 flex-wrap gap-3">
-          <div><CardTitle className="text-lg mb-0">Products List</CardTitle><CardDescription>Product listings</CardDescription></div>
+          <div><CardTitle className="text-lg mb-0">Products List</CardTitle><CardDescription>Details about each product listing</CardDescription></div>
           <div className="relative mb-0 max-w-lg w-[280px]"><Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" /><Input placeholder="Search by product name..." className="pl-9" value={search} onChange={(event) => { setSearch(event.target.value); setPage(1) }} /></div>
         </CardHeader>
         <CardContent className="space-y-4 p-6">

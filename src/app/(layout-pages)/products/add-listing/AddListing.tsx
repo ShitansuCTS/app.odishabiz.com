@@ -96,10 +96,10 @@ export default function AddListing() {
 
     const selectImages = (files: FileList | null) => {
         if (!files) return
-        const selected = Array.from(files)
+        const selected = Array.from(files).slice(0, 1)
         if (selected.some((file) => !file.type.startsWith("image/"))) return toast.error("Choose image files only.")
         if (selected.some((file) => file.size > 5 * 1024 * 1024)) return toast.error("Each image must be 5 MB or smaller.")
-        setImages((current) => [...current, ...selected])
+        setImages(selected)
     }
 
     const resetForm = () => {
@@ -168,19 +168,19 @@ export default function AddListing() {
                     <Card>
                         <CardHeader><CardTitle>General Information</CardTitle></CardHeader>
                         <CardContent className="grid gap-4 md:grid-cols-2">
-                            <div className="space-y-2 md:col-span-2"><Label htmlFor="business-name">Business Name {requiredMark}</Label><Input id="business-name" required maxLength={160} value={form.title} onChange={(event) => updateField("title", event.target.value)} placeholder="Enter business name" /></div>
+                            <div className="min-w-0 space-y-2"><Label htmlFor="business-name">Business Name {requiredMark}</Label><Input id="business-name" required maxLength={160} value={form.title} onChange={(event) => updateField("title", event.target.value)} placeholder="Enter business name" /></div>
+                            <div className="min-w-0 space-y-2"><Label htmlFor="listing-category">Category {requiredMark}</Label><Select value={form.category} onValueChange={(value) => updateField("category", value)} disabled={optionsLoading}><SelectTrigger id="listing-category"><SelectValue placeholder={optionsLoading ? "Loading categories…" : "Select category"} /></SelectTrigger><SelectContent>{categories.map((category) => <SelectItem key={category._id} value={category._id}>{category.name}</SelectItem>)}</SelectContent></Select>{!optionsLoading && categories.length === 0 && <p className="text-sm text-destructive">No active categories are available.</p>}</div>
                             <div className="space-y-2 md:col-span-2"><Label htmlFor="listing-description">Description {requiredMark}</Label><Textarea id="listing-description" required rows={4} maxLength={5000} value={form.description} onChange={(event) => updateField("description", event.target.value)} placeholder="Enter a description for your business" /></div>
-                            <div className="space-y-2 md:col-span-2"><Label htmlFor="listing-category">Category {requiredMark}</Label><Select value={form.category} onValueChange={(value) => updateField("category", value)} disabled={optionsLoading}><SelectTrigger id="listing-category"><SelectValue placeholder={optionsLoading ? "Loading categories…" : "Select category"} /></SelectTrigger><SelectContent>{categories.map((category) => <SelectItem key={category._id} value={category._id}>{category.name}</SelectItem>)}</SelectContent></Select>{!optionsLoading && categories.length === 0 && <p className="text-sm text-destructive">No active categories are available.</p>}</div>
                         </CardContent>
                     </Card>
 
                     <Card>
                         <CardHeader><CardTitle>Address</CardTitle></CardHeader>
                         <CardContent className="space-y-4">
-                            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                                <div className="min-w-0 space-y-2"><Label htmlFor="listing-state">State {requiredMark}</Label><Select value={form.address.state} onValueChange={handleStateChange} disabled={optionsLoading}><SelectTrigger id="listing-state"><SelectValue placeholder={optionsLoading ? "Loading…" : "Select state"} /></SelectTrigger><SelectContent>{states.map((state) => <SelectItem key={state.name} value={state.name}>{state.name}</SelectItem>)}</SelectContent></Select></div>
-                                <div className="min-w-0 space-y-2"><Label htmlFor="listing-district">District {requiredMark}</Label><Select value={form.address.district} onValueChange={(value) => updateAddress("district", value)} disabled={!form.address.state || districtsLoading}><SelectTrigger id="listing-district"><SelectValue placeholder={districtsLoading ? "Loading…" : "Select district"} /></SelectTrigger><SelectContent>{districts.map((district) => <SelectItem key={district.name} value={district.name}>{district.name}</SelectItem>)}</SelectContent></Select></div>
-                                <div className="min-w-0 space-y-2"><Label htmlFor="listing-pincode">Pincode {requiredMark}</Label><Input id="listing-pincode" required inputMode="numeric" maxLength={12} value={form.address.pincode} onChange={(event) => updateAddress("pincode", event.target.value)} placeholder="123456" /></div>
+                            <div className="grid grid-cols-1 gap-4 sm:grid-cols-[repeat(3,minmax(0,1fr))]">
+                                <div className="min-w-0 space-y-2"><Label htmlFor="listing-state">State {requiredMark}</Label><Select value={form.address.state} onValueChange={handleStateChange} disabled={optionsLoading}><SelectTrigger id="listing-state" className="w-full min-w-0"><SelectValue placeholder={optionsLoading ? "Loading…" : "Select state"} /></SelectTrigger><SelectContent>{states.map((state) => <SelectItem key={state.name} value={state.name}>{state.name}</SelectItem>)}</SelectContent></Select></div>
+                                <div className="min-w-0 space-y-2"><Label htmlFor="listing-district">District {requiredMark}</Label><Select value={form.address.district} onValueChange={(value) => updateAddress("district", value)} disabled={!form.address.state || districtsLoading}><SelectTrigger id="listing-district" className="w-full min-w-0"><SelectValue placeholder={districtsLoading ? "Loading…" : "Select district"} /></SelectTrigger><SelectContent>{districts.map((district) => <SelectItem key={district.name} value={district.name}>{district.name}</SelectItem>)}</SelectContent></Select></div>
+                                <div className="min-w-0 space-y-2"><Label htmlFor="listing-pincode">PIN Code {requiredMark}</Label><Input id="listing-pincode" className="w-full min-w-0" required inputMode="numeric" maxLength={12} value={form.address.pincode} onChange={(event) => updateAddress("pincode", event.target.value)} placeholder="123456" /></div>
                             </div>
                         </CardContent>
                     </Card>
@@ -225,7 +225,7 @@ function ProductImageUploader({ imagePreviews, onChoose, onRemove }: { imagePrev
         <CardContent className="space-y-4">
             <div onClick={() => inputRef.current?.click()} onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); onChoose(event.dataTransfer.files) }} className="flex cursor-pointer flex-col items-center justify-center rounded-md border border-dashed p-10 text-center text-sm text-muted-foreground hover:bg-muted/40">
                 <Upload className="mb-2 size-6" /><p>Drag &amp; drop Logo here or <span className="font-medium text-primary">click to upload</span></p>
-                <input ref={inputRef} type="file" multiple accept="image/*" className="hidden" onChange={(event) => { onChoose(event.target.files); event.currentTarget.value = "" }} />
+                <input ref={inputRef} type="file" accept="image/*" className="hidden" onChange={(event) => { onChoose(event.target.files); event.currentTarget.value = "" }} />
             </div>
             {imagePreviews.length > 0 && <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">{imagePreviews.map((src, index) => <div key={`${src}-${index}`} className="group relative aspect-square overflow-hidden rounded-md border"><Image src={src} alt={`Brand logo preview ${index + 1}`} width={240} height={240} unoptimized className="h-full w-full object-cover" /><Button type="button" size="icon" variant="destructive" aria-label={`Remove logo ${index + 1}`} className="absolute right-2 top-2 h-7 w-7 opacity-0 group-hover:opacity-100" onClick={() => onRemove(index)}><Trash2 className="size-4" /></Button></div>)}</div>}
         </CardContent>

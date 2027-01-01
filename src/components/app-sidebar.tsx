@@ -64,7 +64,7 @@ const data = {
       title: "Listings",
       url: "#",
       icon: (
-        <HomeAlt
+        <BuildingHouse
         />
       ),
       isActive: true,
@@ -83,7 +83,7 @@ const data = {
       title: "Categories",
       url: "#",
       icon: (
-        <HomeAlt
+        <Grid
         />
       ),
       isActive: true,
