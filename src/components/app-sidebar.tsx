@@ -54,10 +54,44 @@ const data = {
           title: "eCommerce",
           url: "/dashboard/eCommerce",
         },
-         {
+        {
           title: "Analytics",
           url: "/dashboard/analytics",
         }
+      ],
+    },
+    {
+      title: "Listings",
+      url: "#",
+      icon: (
+        <HomeAlt
+        />
+      ),
+      isActive: true,
+      items: [
+        {
+          title: "Create Listing",
+          url: "/products/add-listing/",
+        },
+        {
+          title: "All Listings",
+          url: "/products/all-listing",
+        },
+      ],
+    },
+    {
+      title: "Categories",
+      url: "#",
+      icon: (
+        <HomeAlt
+        />
+      ),
+      isActive: true,
+      items: [
+        {
+          title: "All Categories",
+          url: "/categories/all-categories",
+        },
       ],
     },
     {
@@ -104,7 +138,7 @@ const data = {
           title: "Invoice",
           url: "/eCommerce/invoice",
         },
-        
+
       ],
     },
     {
@@ -137,15 +171,15 @@ const data = {
           title: "Chatbox",
           url: "/applications/chatbox",
         },
-         {
+        {
           title: "Calendar",
           url: "/applications/calendar",
         },
-         {
+        {
           title: "File Manager",
           url: "/applications/file-manager",
         },
-         {
+        {
           title: "Invoice Card",
           url: "/applications/invoice",
         },
@@ -278,7 +312,7 @@ const data = {
     {
       title: "Pricing",
       url: "/pricing-tables",
-      icon: (< LocationBlank/>),
+      icon: (< LocationBlank />),
     },
     {
       title: "Authentication",
@@ -444,9 +478,9 @@ export function AppSidebar({
         <ScrollArea className="h-full">
           <div className="flex min-h-full flex-col">
             <NavMain
-                items={data.navMain}
-                peekExpanded={hovered}
-              />
+              items={data.navMain}
+              peekExpanded={hovered}
+            />
 
             <NavSecondary
               items={data.navSecondary}
