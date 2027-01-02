@@ -32,6 +32,7 @@ import {
   ShoppingBag,
   CircleThreeQuarter
 } from "@boxicons/react"
+import { MessageSquare, UserRoundCog, UsersRound } from "lucide-react"
 
 // nav menues
 const data = {
@@ -91,6 +92,30 @@ const data = {
         {
           title: "All Categories",
           url: "/categories/all-categories",
+        },
+      ],
+    },
+    {
+      title: "User Accounts",
+      url: "#",
+      icon: <UserRoundCog />,
+      isActive: true,
+      items: [
+        {
+          title: "All Users",
+          url: "/users/all-users",
+        },
+      ],
+    },
+    {
+      title: "Enquiries",
+      url: "#",
+      icon: <MessageSquare />,
+      isActive: true,
+      items: [
+        {
+          title: "All Enquiries",
+          url: "/enquiries/all-enquiries",
         },
       ],
     },
